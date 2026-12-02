@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -83,7 +82,7 @@ function initializeClassifier(): Promise<Classifier> {
   if (!classifierPromise) {
     classifierPromise = (async () => {
       const classifier = new (
-        window as ClassifierWindow
+        window as unknown as ClassifierWindow
       ).EdgeImpulseClassifier();
 
       await classifier.init();
